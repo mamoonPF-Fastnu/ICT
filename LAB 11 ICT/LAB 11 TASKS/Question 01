@@ -1,1 +1,46 @@
+#include <iostream>
+#include <string>
+using namespace std; 
 
+class DataPackage {
+    private:
+    string owner;
+    int totalMB;
+    int usedMB;
+
+    public:
+    DataPackage(string name,int total){//constructor
+        owner=name;
+        totalMB = total;
+        usedMB=0;
+    }
+
+    void useData(int mb){// function for tracking us(ed data and calculating remaining data
+        if(mb >0 && mb<=getRemaining()){
+            usedMB+=mb;
+            cout << "Used. Remaining"<<getRemaining()<< endl;
+        }
+        else{
+            cout<< "Data Limit exceeded!" << endl;
+        }                
+    }
+    int getRemaining(){//getter for remaining data
+        return totalMB-usedMB;
+    }
+    string getOwner(){// getter for owner name
+        return owner;
+    }
+
+};
+
+int main(){
+    DataPackage p1("Mamoon",1024);
+
+    p1.useData(400);
+    p1.useData(700);
+
+    cout << "Owner: " << p1.getOwner() << endl;
+    cout << "Remaining data: " << p1.getRemaining() << "MB" <<endl;
+
+    return 0;
+}
