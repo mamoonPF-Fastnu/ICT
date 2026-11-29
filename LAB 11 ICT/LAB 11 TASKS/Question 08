@@ -1,0 +1,54 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Product {
+    private :
+    string name;
+    int price;
+
+    public:
+    Product(string s,int p){
+        name =s;
+        price=p;
+    }
+
+    string getName(){
+        return name;
+    }
+
+    int getPrice(){
+        return price;
+    }
+
+    void showProduct (){
+        cout << name << ": Rs. " <<price<<endl;
+    }
+};
+
+class DiscountProduct :public Product{
+    private:
+    int discountPercent;
+
+    public:
+    DiscountProduct(string n,int p,int d): Product(n,p){
+        if (d>=0 && d<=90)
+        discountPercent=d;
+        else
+        discountPercent=0;
+    }
+
+    int finalPrice(){
+        int discount = getPrice() *discountPercent/100;
+        return getPrice()-discount;
+    }
+};
+
+int main(){
+    DiscountProduct d("Headphones",4000,25);
+
+    d.showProduct();
+
+    cout <<"Final Price: Rs. "<<d.finalPrice() <<endl;
+    return 0;
+}
