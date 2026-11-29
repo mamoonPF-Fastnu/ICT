@@ -1,0 +1,41 @@
+#include <iostream>
+using namespace std;
+
+class Room {
+    private:
+    int length;
+    int width;
+
+    public:
+    Room(){// default 
+    length = 0;
+    width=0;
+    cout << "Enppty room Created" << endl;
+    }
+
+    Room(int l , int w){//parameterized constructor
+        length=l;
+        width=w;
+        cout << "Room Created: " << length << "x " << width << endl;
+    }
+
+    int area(){ // Area function(getter)
+        return length*width;
+    }
+
+    int paintCost(){//cost function (getter)
+        return area()*20;
+    }
+
+};
+
+int main(){ 
+    Room r1;
+    Room r2(12,10);
+
+    cout << "Area of r1 " << r1.area() << endl;
+    cout << "Area of r2 " << r2.area() << endl;
+    cout << "Paint COST of room r2: RS." <<r2.paintCost() << endl;
+
+    return 0;
+}
