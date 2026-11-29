@@ -1,0 +1,59 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Student {
+    private:
+    string name;
+    int marks;
+
+    public:
+    Student(string n){//constructor
+        name=n;
+        marks=0;
+    }
+    void setMarks(int m){//setter function
+        if (m>=0 && m<=100){
+            marks=m;
+        }
+    else {
+        cout << "Invalid marks" << endl;
+    }
+}
+
+int getMarks() {//getter for Marks
+    return marks;
+}
+
+string getName(){// getter for name
+    return name;
+}
+
+char getGrade(){// function to calculate Grade
+    if (marks>=80){
+        return 'A';
+    }
+    else if (marks>=60){
+            return 'B';
+    }
+    else if(marks >=40){
+        return 'C';
+    }
+    else {
+        return 'F';
+    }
+}
+     
+};
+
+int main(){
+    Student s1("Mamoon");
+    s1.setMarks(85);
+    s1.setMarks(120);
+
+    cout << "Name: " << s1.getName() << endl;
+    cout << "Marks: " << s1.getMarks() << endl;
+    cout << "Grade: " << s1.getGrade() << endl;
+
+    return 0;
+}
