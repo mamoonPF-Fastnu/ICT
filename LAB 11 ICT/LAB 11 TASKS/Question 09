@@ -1,0 +1,57 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Character {
+    protected:
+    string name;
+    int health;
+    
+    public:
+    Character(string n){
+        name=n;
+        health=100;
+    }
+
+    void showStatus(){
+        cout << name <<" health: "<<health <<endl;
+    }
+};
+class Warrior:public Character{
+    private:
+    int armor;
+
+    public:
+    Warrior(string n,int a) : Character(n){
+        armor=a;
+    }
+
+    void takeDamage(int damage){
+        int realDamage = damage-armor;
+
+        if(realDamage <=0){
+            cout << "No damage "<< endl;
+        }
+        else {
+            health=health -realDamage;
+
+            if(health < 0){
+                health=0;
+            }
+        }
+    }
+};
+
+int main(){
+    Warrior w("Rustam", 20);
+
+    w.takeDamage(50);
+    w.showStatus();
+
+    w.takeDamage(15);
+    w.showStatus();
+
+    w.takeDamage(200);
+    w.showStatus();
+    return 0;
+}
