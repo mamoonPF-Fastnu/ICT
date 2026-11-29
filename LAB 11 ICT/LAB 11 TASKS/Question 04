@@ -1,0 +1,62 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class BusTicket {
+private:
+    string passengerName;
+    int seatNo;
+    int fare;
+
+public:
+    
+    BusTicket(string n, int s, int f) {// Parameterized constructor
+        passengerName = n;
+        seatNo = s;
+        fare = f;
+    }
+
+    BusTicket(const BusTicket &t) { // Copy constructor
+        passengerName = t.passengerName;
+        seatNo = t.seatNo;
+        fare = t.fare;
+
+        cout << "Ticket copied." << endl;
+    }
+
+    void setPassengerName(string n) {// Setter for passenger name
+        passengerName = n;
+    }
+
+    void setSeat(int s) {// Setter for seat
+        if (s >= 1 && s <= 40) {
+            seatNo = s;
+        }
+        else {
+            cout << "Invalid seat!" << endl;
+        }
+    }
+
+    void display() {// Display ticket
+        cout << passengerName << ", Seat "
+             << seatNo << ", Rs. " << fare << endl;
+    }
+};
+
+int main() {
+    BusTicket t1("Ali", 12, 1500);
+
+    BusTicket t2 = t1;
+
+    t2.setPassengerName("Ahmed");
+    t2.setSeat(45);
+    t2.setSeat(13);
+
+    cout << "\nTicket 1: ";
+    t1.display();
+
+    cout << "Ticket 2: ";
+    t2.display();
+
+    return 0;
+}
