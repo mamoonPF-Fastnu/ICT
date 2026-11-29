@@ -1,0 +1,67 @@
+#include <iostream>
+#include <string.h>
+using namespace std;
+
+class Student {
+    private:
+    string name;
+    int rollNo;
+
+    public:
+    Student(string n,int r){
+        name=n;
+        rollNo=r;
+    }
+
+    string getName(){
+        return name;
+    }
+
+    int getRollNo(){
+        return rollNo;
+    }
+};
+
+class HostelStudent : public Student {
+    private:
+    int roomNo;
+    int rentPerMonth;
+
+    public:
+    HostelStudent(string n, int r,int room ,int rent) : Student(n,r){
+        roomNo=0;
+        setRoom(room);
+
+        rentPerMonth=rent;        
+    }
+
+    void setRoom(int r){
+        if(r>=1 && r<=50){
+            roomNo=r;
+        }
+        else {
+            cout << "Invalid Room "<< endl;
+        }
+    }
+    
+    int getRoomNo(){
+        return roomNo;
+    }
+
+    int totalRent(int months){
+        return rentPerMonth*months;
+    }
+};
+
+int main(){
+    HostelStudent h("Maryam",1042,12,8000);
+
+    h.setRoom(60);
+    h.setRoom(15);
+
+    cout << "Name: "<<h.getName() << endl;
+    cout << "Room Number: " <<h.getRoomNo() << endl;
+    cout << "Total Rent: Rs. " << h.totalRent(6)<<endl;
+    return 0;
+
+}
