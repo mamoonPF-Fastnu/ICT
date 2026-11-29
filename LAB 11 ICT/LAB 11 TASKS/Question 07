@@ -1,0 +1,46 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Patient {
+    protected:
+    string name;
+    int age;
+
+    public:
+    Patient(string n,int a){
+        name =n;
+        age=a;
+    }
+
+    void showPatient(){
+        cout <<"Patient: "<<name <<", Age: " <<age <<endl;
+    }
+};
+
+class InPaitent:public Patient{
+    private:
+    int roomNo;
+    int daysAdmitted;
+
+    public:
+    InPaitent(string n,int a,int r,int d):Patient(n,a){
+        roomNo=r;
+        daysAdmitted=d;
+    }
+    int calculateBill(){
+        return daysAdmitted*5000;
+    }
+
+    void showBill(){
+        cout << "Bill for " << name <<", Rs. "<<calculateBill()<<endl;
+    }
+};
+
+int main(){
+    InPaitent p("Zainab",28,12,3);
+
+    p.showPatient();
+    p.showBill();
+    return 0;
+}
