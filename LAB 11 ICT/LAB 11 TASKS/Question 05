@@ -1,0 +1,43 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Pizza {
+    private:
+    string size;
+    int toppings;
+
+    public:
+    Pizza(string s="Medium", int t=0){//default
+        size= s;
+        toppings=t;
+    }
+
+    int price(){
+        int total;
+
+        if(size=="Small")
+        total=600;
+        else if(size == "Medium")
+        total=800;
+        else
+        total=1000;
+
+        total=total+(toppings*100);
+        return total;
+    }
+
+    void showOrder(){
+        cout << "Pizza: " << size <<", Toppings: "<<toppings << ", Price: Rs. "<< price()<<endl;
+    }
+};
+
+int main(){
+    Pizza p1;
+    Pizza p2("Large",3);
+
+    p1.showOrder();
+    p2.showOrder();
+
+    return 0;
+}
